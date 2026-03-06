@@ -1,0 +1,18 @@
+version: '3'
+
+services:
+  # Notre API
+  api:
+    build: . # Utilise le Dockerfile du dossier
+    ports:
+      - '3000:3000' # Port local : Port conteneur
+    environment:
+      - DB_URL=mongodb://db:27017/myapp
+    depends_on:
+      - db # Attend que 'db' soit prêt
+
+  # Notre base de données
+  db:
+    image: mongo:7 # Image MongoDB officielle
+    ports:
+      - '27017:27017' # Pour accéder à MongoDB
